@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Exam Results Analysis</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="mt-5">Exam Results Analysis</h1>
+      <a href="/download_pdf/results.csv" class="btn btn-primary mt-3">Download PDF</a>
+      <h2 class="mt-5">Data Table</h2>
+      <table border="1" class="dataframe table table-striped">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Subject</th>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Math</td>
+      <td>85</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Science</td>
+      <td>92</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>English</td>
+      <td>78</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>History</td>
+      <td>65</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Art</td>
+      <td>88</td>
+    </tr>
+  </tbody>
+</table>
+      <h2 class="mt-5">Graphical Analysis</h2>
+      <canvas id="myChart" width="400" height="200"></canvas>
+      <h2 class="mt-5">Remarks</h2>
+      <p>Excellent performance! The average score is high.</p>
+    </div>
+    <script>
+      var ctx = document.getElementById('myChart').getContext('2d');
+      var myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [&#39;Art&#39;, &#39;English&#39;, &#39;History&#39;, &#39;Math&#39;, &#39;Science&#39;],
+          datasets: [{
+            label: 'Average Score',
+            data: [88.0, 78.0, 65.0, 85.0, 92.0],
+            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

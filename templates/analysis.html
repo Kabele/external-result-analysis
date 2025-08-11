@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Exam Results Analysis</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="mt-5">Exam Results Analysis</h1>
+      <a href="{{ url_for('download_pdf', filename=filename) }}" class="btn btn-primary mt-3">Download PDF</a>
+      <h2 class="mt-5">Data Table</h2>
+      {{ table|safe }}
+      <h2 class="mt-5">Graphical Analysis</h2>
+      <canvas id="myChart" width="400" height="200"></canvas>
+      <h2 class="mt-5">Remarks</h2>
+      <p>{{ remark }}</p>
+    </div>
+    <script>
+      var ctx = document.getElementById('myChart').getContext('2d');
+      var myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: {{ chart_data.keys()|list }},
+          datasets: [{
+            label: 'Average Score',
+            data: {{ chart_data.values()|list }},
+            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
